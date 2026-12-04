@@ -82,8 +82,8 @@ function buddyforms_members_get_redirect_link( $id = false ) {
 		}
 	}
 
-	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- deprecated hook name, kept for backward compatibility until a future major release.
-	$link = apply_filters_deprecated( 'bf_members_get_redirect_link', array( $link ), '1.5.12', 'buddyforms_members_get_redirect_link' );
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- deprecated hook name, kept permanently: BP WC Vendors (Legacy, never updated) hooks it, so never remove this alias.
+	$link = apply_filters_deprecated( 'bf_members_get_redirect_link', array( $link ), '1.5.13', 'buddyforms_members_get_redirect_link' );
 
 	return apply_filters( 'buddyforms_members_get_redirect_link', $link );
 }
@@ -91,14 +91,14 @@ function buddyforms_members_get_redirect_link( $id = false ) {
 /**
  * Get the redirect link.
  *
- * @deprecated 1.5.12 Use buddyforms_members_get_redirect_link() instead.
+ * @deprecated 1.5.13 Use buddyforms_members_get_redirect_link() instead.
  *
  * @param int|false $id Page ID.
  * @return string|false
  */
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- deprecated alias of the prefixed function, kept for backward compatibility until a future major release.
 function bf_members_get_redirect_link( $id = false ) {
-	_deprecated_function( __FUNCTION__, '1.5.12', 'buddyforms_members_get_redirect_link()' );
+	_deprecated_function( __FUNCTION__, '1.5.13', 'buddyforms_members_get_redirect_link()' );
 
 	return buddyforms_members_get_redirect_link( $id );
 }
@@ -153,7 +153,7 @@ function buddyforms_members_page_link_router( $link, $id ) {
 	}
 
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- deprecated hook name, kept for backward compatibility until a future major release.
-	$link = apply_filters_deprecated( 'bf_members_router_link', array( $link ), '1.5.12', 'buddyforms_members_router_link' );
+	$link = apply_filters_deprecated( 'bf_members_router_link', array( $link ), '1.5.13', 'buddyforms_members_router_link' );
 
 	return apply_filters( 'buddyforms_members_router_link', $link );
 }

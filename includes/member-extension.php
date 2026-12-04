@@ -567,7 +567,7 @@ function buddyforms_members_contact_forms_activity_update($args){
 	$message = get_post_meta($args['post_id'], 'message', true);
 	// Allow other plugins to change the message
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- deprecated hook name, kept for backward compatibility until a future major release.
-	$message = apply_filters_deprecated( 'bf_bp_activity_stream_message', array( $message, $args ), '1.5.12', 'buddyforms_members_activity_stream_message' );
+	$message = apply_filters_deprecated( 'bf_bp_activity_stream_message', array( $message, $args ), '1.5.13', 'buddyforms_members_activity_stream_message' );
 	$message = apply_filters( 'buddyforms_members_activity_stream_message', $message, $args );
 
 	if( empty($message) ){
