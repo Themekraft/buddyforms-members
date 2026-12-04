@@ -249,7 +249,7 @@ function buddyforms_members_login_form_redirect_url( $redirect_url ) {
 	if ( isset( $redirect[1] ) && $redirect[1] == 'profile' ) {
 
 		global $user;
-		$redirect_url = bp_core_get_user_domain( $user->ID );
+		$redirect_url = buddyforms_members_get_user_url( $user->ID );
 	}
 	return $redirect_url;
 }
@@ -259,10 +259,28 @@ add_filter( 'buddyforms_reset_password_redirect', 'buddyforms_members_reset_pass
 function buddyforms_members_reset_password_redirect( $redirect_url ) {
 
 	if ( is_user_logged_in() && $redirect_url == 'profile' ) {
-		$redirect_url = $redirect_url = bp_core_get_user_domain( get_current_user_id() );
+		$redirect_url = $redirect_url = buddyforms_members_get_user_url( get_current_user_id() );
 	}
 	if ( is_user_logged_in() && $redirect_url == 'profile_edit' ) {
-		$redirect_url = $redirect_url = bp_core_get_user_domain( get_current_user_id() ) . 'profile/edit/';
+		$redirect_url = $redirect_url = buddyforms_members_get_user_url( get_current_user_id() ) . 'profile/edit/';
 	}
 	return $redirect_url;
+}
+
+/**
+ * Get a member's profile URL.
+ *
+ * Uses bp_members_get_user_url() on BuddyPress 12+, where bp_core_get_user_domain() is deprecated,
+ * and falls back to bp_core_get_user_domain() on older BuddyPress versions and BuddyBoss.
+ *
+ * @param int $user_id User ID.
+ *
+ * @return string The profile URL, with a trailing slash.
+ */
+function buddyforms_members_get_user_url( $user_id ) {
+	if ( function_exists( 'bp_members_get_user_url' ) ) {
+		return bp_members_get_user_url( $user_id );
+	}
+
+	return bp_core_get_user_domain( $user_id );
 }

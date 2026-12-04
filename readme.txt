@@ -2,9 +2,9 @@
 Contributors: svenl77, themekraft, buddyforms, gfirem
 Tags: buddypress, buddyboss, buddypress registration, member forms, buddypress profile
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.10
+Stable tag: 1.5.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,17 @@ Yes, you can use ACF, Pods fields, and many others using our Extensions.
 5. **Backend Overview** - The backend overview of your existing forms.
 
 == Changelog ==
+= 1.5.12 - 1 Dec 2026 =
+* Fixed a fatal error when activating the premium copy of BuddyForms Members while the free one is active, or the other way round. Activating one copy now deactivates the other.
+* Fixed an empty Member Taxonomy dropdown and PHP warnings on registration forms whose Member Taxonomy field has no taxonomy selected (as in the Registration Profile template). The field is now hidden until a taxonomy is chosen.
+* Fixed activity entries starting with " posted a new post" without the author's name: they now link to the author's profile.
+* Fixed PHP 8 notices in the BuddyPress settings, the activity stream and when saving member taxonomies.
+* Tested up to WordPress 7.2.
+
+= 1.5.11 - 20 Nov 2026 =
+* Security: the Member Type field only assigns the member types the form offers.
+* Removed unused code that tried to load the Freemius SDK from an old BuddyForms location.
+
 = 1.5.10 - 12 Nov 2026 =
 * Every BuddyPress Members option in the form builder is now available without a license.
 
